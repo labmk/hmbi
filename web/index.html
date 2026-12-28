@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="HMbi" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="theme-color" content="#f7f8f9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/src/assets/favicon.svg" />
+    <!-- iOS ignores the manifest's icons and caches this one BY URL, forever:
+         imported from src/assets so Vite hashes it (hmkit design/webapp.md §3). -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/src/assets/icon-180.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <title>__HMBI_DISPLAY__</title>
+  </head>
+  <body>
+    <hm-bar></hm-bar>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

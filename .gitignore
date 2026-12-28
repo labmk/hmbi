@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual env
+.venv/
+venv/
+env/
+
+# Build
+dist/
+build/
+*.egg-info/
+.node/
+node_modules/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Data & secrets
+data/
+*.db
+*.db-*
+*.secret.yaml
+.env
+*.env
+*.key
+*.pem
+.sops.yaml
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# hmbi specific
+.hmbi-config/

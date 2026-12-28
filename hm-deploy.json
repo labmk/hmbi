@@ -1,0 +1,27 @@
+{
+  "contract": "1.4",
+  "name": "hmbi",
+  "port": 8000,
+  "health": "/api/healthz",
+  "env": {
+    "TZ": "UTC",
+    "HMBI_TELEGRAM_POLLER": "external"
+  },
+  "secrets": [
+    {"name": "SECRET_KEY", "generate": true, "help": "Seals the bot token and the other secrets the app stores."},
+    {"name": "POSTEO_CALDAV_USER", "optional": true},
+    {"name": "POSTEO_CALDAV_PASS", "optional": true},
+    {"name": "SMTP_HOST", "optional": true},
+    {"name": "SMTP_USER", "optional": true},
+    {"name": "SMTP_PASS", "optional": true}
+  ],
+  "volumes": [{"name": "data", "mount": "/data/hmbi/data"}, {"name": "incoming", "mount": "/data/hmbi/incoming"}],
+  "limits": {"memory": "512Mi", "cpu": "1000m"},
+  "run_as": 10143,
+  "probe": {"exec": ["python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000{base}/api/healthz', timeout=5).status == 200 else 1)"],
+            "initial_delay": 20, "period": 30, "timeout": 10, "failures": 3},
+  "sidecars": [{"name": "poller", "command": ["python", "-m", "hmbi.poller"],
+                "probe": {"exec": ["python", "-m", "hmbi.poller", "--alive"],
+                          "initial_delay": 60, "period": 60, "timeout": 10, "failures": 3},
+                "readonly": ["incoming"]}]
+}

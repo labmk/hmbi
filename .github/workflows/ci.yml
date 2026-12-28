@@ -1,0 +1,168 @@
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: check out this commit
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: main, to compare with
+        if: github.event_name == 'pull_request'
+        run: git branch -f main origin/main 2>/dev/null || true
+      - name: version-check
+        if: github.event_name == 'pull_request'
+        run: sh vendor/hmkit/tools/version-check . main
+
+
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: check out this commit
+        uses: actions/checkout@v4
+      - name: typecheck
+        # SEPARATE FROM THE BUILD ON PURPOSE. `vite build` does not typecheck —
+        # esbuild strips the types and emits — so a type error ships. The bug
+        # that rule exists for is this repo's own: a loop variable named `t`
+        # shadowing the translator, which only `tsc` saw.
+        run: |
+          set -eu
+          cd web
+          npm ci --no-audit --no-fund
+          npm run typecheck
+
+
+  tests:
+    runs-on: ubuntu-24.04
+    container:
+      image: docker.io/library/python:3.13-slim
+    steps:
+      - name: check out this commit
+        uses: actions/checkout@v4
+      - name: the suite
+        # requirements.lock whole, rather than the two packages the tests
+        # import, so what is exercised here is the runtime the image ships.
+        # Test-only tools go in a second install: --require-hashes would
+        # refuse them in the same command.
+        run: |
+          set -eu
+          pip install -q --no-input --root-user-action=ignore --require-hashes -r requirements.lock
+          pip install -q --no-input --root-user-action=ignore pytest pytest-xdist pytest-asyncio
+          timeout 600 python -m pytest tests -q -n auto -p no:cacheprovider
+          # contract 1.4 §9: the hm.deploy label this repo publishes, checked before any build.
+          python vendor/hmkit/tools/deploy-check hm-deploy.json
+          python vendor/hmkit/tools/locale-check web/src tools/ui_check.py
+
+      - name: the HMC gate, live, standalone path and mounted at /hmbi
+        # hmbi runs only under HMC (hmbi#109, contract 2.0 §4 App state) and refuses to start
+        # without it, so the app runs against the vendored mock-hmc (its MOCK ONLY app key and
+        # its signing keys). This job has no node, so there is no built bundle: the files of
+        # web/public stand in for it (the icon, the manifest and the worker are what the gates
+        # fetch beside the page), which makes this the contract and mount rules for the server,
+        # not a crawl of the SPA; the image build is where the bundle is made and the unit
+        # tests read web/src. Without the stand-in the gate fails on the icon alone.
+        run: |
+          set -eu
+          mkdir -p web/dist && cp -r web/public/. web/dist/
+          python3 vendor/hmkit/tools/mock-hmc --port 8794 --test-control &
+          MOCK_PID=$!
+          export HMBI_HMC_URL=http://127.0.0.1:8794
+          export HMBI_HMC_APP_KEY="hma_$(printf 'm%.0s' $(seq 43))"
+          export HMBI_HMC_AUD=http://127.0.0.1:8794
+          export HMBI_HMC_JWKS="$(python3 - <<'PY'
+          import time, urllib.request
+          for _ in range(30):
+              try:
+                  print(urllib.request.urlopen("http://127.0.0.1:8794/_hmc/api/keys", timeout=1).read().decode()); break
+              except Exception:
+                  time.sleep(1)
+          else:
+              raise SystemExit("mock-hmc never came up")
+          PY
+          )"
+          export SECRET_KEY="$(printf 'k%.0s' $(seq 40))" HMBI_TELEGRAM_POLLER=external
+          mkdir -p /tmp/gate-inc
+          DATABASE_URL=sqlite+aiosqlite:////tmp/gate-a.db INCOMING_FOLDER=/tmp/gate-inc \
+            python -m uvicorn hmbi.main:app --host 127.0.0.1 --port 8295 &
+          STANDALONE_PID=$!
+          HMBI_BASE_PATH=/hmbi DATABASE_URL=sqlite+aiosqlite:////tmp/gate-b.db INCOMING_FOLDER=/tmp/gate-inc \
+            python -m uvicorn hmbi.main:app --host 127.0.0.1 --port 8296 &
+          MOUNTED_PID=$!
+          # A second install of the same image (contract 2.23 §2 rule 8): it names itself hmbi2.
+          HMBI_BASE_PATH=/hmbi2 DATABASE_URL=sqlite+aiosqlite:////tmp/gate-c.db INCOMING_FOLDER=/tmp/gate-inc \
+            python -m uvicorn hmbi.main:app --host 127.0.0.1 --port 8297 &
+          SECOND_PID=$!
+          python3 - <<'PY'
+          import time, urllib.request
+          for url in ("http://127.0.0.1:8295/api/healthz", "http://127.0.0.1:8296/hmbi/api/healthz",
+                      "http://127.0.0.1:8297/hmbi2/api/healthz"):
+              for _ in range(30):
+                  try:
+                      urllib.request.urlopen(url, timeout=1)
+                      break
+                  except Exception:
+                      time.sleep(1)
+              else:
+                  raise SystemExit(f"{url} never came up")
+          PY
+          # The governor's token, signed with the mock's MOCK ONLY key, so contract-check also walks
+          # the events feed and the app's menu (contract 2.0, hmbi/api/menu.py) with every read it names.
+          export HM_GOV_TOKEN="$(python3 -c 'import sys;sys.path.insert(0,"vendor/hmkit/tools");import hmtoken;print(hmtoken.issue(bytes.fromhex("9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60"),"mock-1","hmc","http://127.0.0.1:8794","hmc"))')"
+          # A person's token per install (its name in `apps`), so contract-check also walks the views,
+          # the carried copy and the staged files (contract 2.25 §16) as a phone would.
+          person() { python3 -c 'import sys;sys.path.insert(0,"vendor/hmkit/tools");import hmtoken;print(hmtoken.issue(bytes.fromhex("9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60"),"mock-1","hmc","http://127.0.0.1:8794","gate-person",apps={sys.argv[1]:"user"}))' "$1"; }
+          python3 vendor/hmkit/tools/contract-check http://127.0.0.1:8295/ --base / --token "$(person hmbi)"
+          python3 vendor/hmkit/tools/mount-check http://127.0.0.1:8295/ --base /
+          python3 vendor/hmkit/tools/contract-check http://127.0.0.1:8296/hmbi/ --base /hmbi --token "$(person hmbi)"
+          python3 vendor/hmkit/tools/mount-check http://127.0.0.1:8296/hmbi/ --base /hmbi
+          python3 vendor/hmkit/tools/contract-check http://127.0.0.1:8297/hmbi2/ --base /hmbi2 --token "$(person hmbi2)"
+          python3 vendor/hmkit/tools/mount-check http://127.0.0.1:8297/hmbi2/ --base /hmbi2
+          kill "$STANDALONE_PID" "$MOUNTED_PID" "$SECOND_PID" "$MOCK_PID" 2>/dev/null || true
+
+  publish:
+    # On main after the suite. A published tag is never overwritten: the same tag from another
+    # commit is a VERSION used twice and fails here.
+    needs: tests
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/labmk/hmbi
+    steps:
+      - name: check out this commit
+        uses: actions/checkout@v4
+      - name: build and push
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          ver=$(cat VERSION)
+          tag=v$(printf %s "$ver" | tr -d .)
+          printf %s "$TOKEN" | buildah login -u "$GITHUB_ACTOR" --password-stdin ghcr.io
+          printf %s "$TOKEN" | skopeo login -u "$GITHUB_ACTOR" --password-stdin ghcr.io
+          if rev=$(skopeo inspect --format '{{ index .Labels "org.opencontainers.image.revision" }}' "docker://$IMAGE:$tag" 2>/dev/null); then
+            if [ "$rev" = "$GITHUB_SHA" ]; then echo "$IMAGE:$tag is already published from this commit"; exit 0; fi
+            echo "$IMAGE:$tag is already published from $rev: move VERSION" >&2
+            exit 1
+          fi
+          buildah build --layers=false \
+            --label org.opencontainers.image.version="$ver" \
+            --label org.opencontainers.image.revision="$GITHUB_SHA" \
+            --label org.opencontainers.image.source="https://github.com/$GITHUB_REPOSITORY" \
+            --label "hm.deploy=$(python3 -c 'import json; print(json.dumps(json.load(open("hm-deploy.json")), separators=(",", ":")))')" \
+            --label "hm.changes=$(python3 vendor/hmkit/tools/changes-label)" \
+            -t "$IMAGE:$tag" .
+          buildah push "$IMAGE:$tag"

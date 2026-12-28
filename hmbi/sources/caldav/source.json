@@ -1,0 +1,29 @@
+{
+  "schema": "hmbi-source/1",
+  "id": "caldav",
+  "name": {"en": "CalDAV calendar", "ru": "Календарь CalDAV", "de": "CalDAV-Kalender"},
+  "description": {"en": "One calendar of yours, read every 15 minutes. Read-only.",
+                  "ru": "Один ваш календарь, читается каждые 15 минут. Только чтение.",
+                  "de": "Einer deiner Kalender, alle 15 Minuten gelesen. Nur lesend."},
+  "every": 900,
+  "window": {"back": 60, "forward": 400},
+  "lands": "direct",
+  "source_type": "CALDAV",
+  "config_key": "posteo_caldav",
+  "settings": [
+    {"key": "url", "type": "url", "default": "https://posteo.de:8443/",
+     "label": {"en": "Server address", "ru": "Адрес сервера", "de": "Serveradresse"},
+     "help": {"en": "The CalDAV server, not the web site. Posteo: https://posteo.de:8443/",
+              "ru": "Сервер CalDAV, не веб-сайт. Posteo: https://posteo.de:8443/",
+              "de": "Der CalDAV-Server, nicht die Webseite. Posteo: https://posteo.de:8443/"}},
+    {"key": "username", "type": "string", "required": true,
+     "label": {"en": "User name", "ru": "Имя пользователя", "de": "Benutzername"}},
+    {"key": "password", "type": "secret", "required": true,
+     "label": {"en": "Password", "ru": "Пароль", "de": "Passwort"}},
+    {"key": "calendar_name", "type": "string",
+     "label": {"en": "Calendar name", "ru": "Название календаря", "de": "Kalendername"},
+     "help": {"en": "Empty: the first calendar with events.",
+              "ru": "Пусто: первый календарь с событиями.",
+              "de": "Leer: der erste Kalender mit Terminen."}}
+  ]
+}

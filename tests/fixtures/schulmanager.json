@@ -1,0 +1,25 @@
+{
+  "login": {
+    "jwt": "synthetic-bearer-value",
+    "user": {"institutionId": 900, "associatedParents": [
+      {"student": {"id": 100, "firstname": "Synthetic", "lastname": "Student", "classId": 700}}
+    ]}
+  },
+  "lessons": [
+    {"date": "2026-11-02", "classHour": {"id": 1, "number": "1", "from": "08:00:00", "until": "08:45:00"}, "actualLesson": {"lessonId": 10, "subject": {"name": "Mathematics"}, "room": {"name": "Room A"}}},
+    {"date": "2026-11-02", "classHour": {"id": 2, "number": "2", "from": "09:00:00", "until": "09:45:00"}, "type": "cancelledLesson", "originalLessons": [{"lessonId": 20, "subject": {"name": "Science"}}]},
+    {"date": "2026-11-02", "classHour": {"id": 2, "number": "2", "from": "09:00:00", "until": "09:45:00"}, "type": "substitution", "actualLesson": {"substitutionId": 22, "subject": {"name": "Science"}, "room": {"name": "Room B"}}, "comment": "Replacement lesson"},
+    {"date": "2026-11-02", "classHour": {"id": 3, "number": "3", "from": "10:00:00", "until": "10:45:00"}, "isCancelled": true, "originalLessons": [{"lessonId": 30, "subject": {"name": "Art"}}]},
+    {"date": "2026-11-03", "classHour": {"id": 4, "number": "4", "from": "11:00:00", "until": "11:45:00"}, "event": {"absenceId": 40, "text": "Synthetic school project", "rooms": [{"name": "Hall"}], "comment": "School event"}}
+  ],
+  "exams": [{"id": 50, "date": "2026-11-04", "subject": {"name": "Mathematics"}, "type": {"name": "Test"}, "startClassHour": {"from": "08:00:00", "until": "08:45:00"}, "endClassHour": {"from": "09:00:00", "until": "09:45:00"}}],
+  "homework": [{"date": "2026-11-05", "homework": {"id": 60, "subject": {"name": "Science"}, "task": "Read the synthetic worksheet"}}],
+  "letters": [
+    {"id": 70, "title": "Synthetic school notice", "sentDate": "2026-11-01T08:00:00Z", "createdAt": "2026-11-01T07:00:00Z"},
+    {"id": 71, "title": "Synthetic attachment notice", "createdAt": "2026-11-01T08:00:00Z"}
+  ],
+  "details": {
+    "70": {"id": 70, "title": "Synthetic school notice", "text": "<p>School project on 3 November.</p>", "createdAt": "2026-11-01T07:00:00Z", "sentDate": "2026-11-01T08:00:00Z", "updatedAt": "2026-11-01T09:00:00Z", "attachments": []},
+    "71": {"id": 71, "title": "Synthetic attachment notice", "text": "<p>See the attached worksheet.</p>", "createdAt": "2026-11-01T08:00:00Z", "attachments": [{"id": 72, "filename": "synthetic.pdf", "contentType": "application/pdf", "file": ["private-object-key", "private-decryption-key"], "inline": false, "letterId": 71}]}
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "HMbi",
+  "short_name": "HMbi",
+  "description": "Family daily-planning assistant",
+  "start_url": "/__HMBI_BASE__/",
+  "scope": "/__HMBI_BASE__/",
+  "display": "standalone",
+  "background_color": "#f7f8f9",
+  "theme_color": "#ff543a",
+  "icons": [
+    {
+      "src": "/__HMBI_BASE__/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/__HMBI_BASE__/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/__HMBI_BASE__/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": [
+    "productivity",
+    "lifestyle"
+  ],
+  "lang": "en",
+  "dir": "ltr"
+}

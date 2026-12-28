@@ -1,0 +1,25 @@
+{
+  "schema": "hmbi-source/1",
+  "id": "school_holidays",
+  "name": {"en": "School holidays", "ru": "Школьные каникулы", "de": "Schulferien"},
+  "description": {"en": "The official school holidays of your home's region, from OpenHolidays (openholidaysapi.org). Read once a day; nothing is fetched while HMC holds no home. Each one is a school closing and cancels the lessons in it.",
+                  "ru": "Официальные школьные каникулы региона вашего дома, из OpenHolidays (openholidaysapi.org). Читаются раз в день; пока в HMC не указан дом, ничего не запрашивается. Каждые каникулы отменяют уроки в эти дни.",
+                  "de": "Die amtlichen Schulferien der Region deines Zuhauses, von OpenHolidays (openholidaysapi.org). Einmal täglich gelesen; solange HMC kein Zuhause kennt, wird nichts abgerufen. Jede Ferienzeit ist eine Schulschließung, der Unterricht darin fällt aus."},
+  "every": 86400,
+  "window": {"back": 0, "forward": 400},
+  "hosts": ["openholidaysapi.org"],
+  "lands": "review",
+  "adopt": "lessons",
+  "source_type": "SOURCE",
+  "settings": [
+    {"key": "automatic", "type": "bool", "default": false,
+     "label": {"en": "Add to the calendar without asking in Review",
+               "ru": "Добавлять в календарь без подтверждения в «Проверке»",
+               "de": "Ohne Rückfrage unter „Prüfen“ in den Kalender eintragen"}},
+    {"key": "region", "type": "string",
+     "label": {"en": "Region", "ru": "Регион", "de": "Region"},
+     "help": {"en": "Empty: the region of your home in HMC. Otherwise its ISO code, such as DE-BY.",
+              "ru": "Пусто: регион вашего дома в HMC. Иначе код ISO, например DE-BY.",
+              "de": "Leer: die Region deines Zuhauses in HMC. Sonst der ISO-Code, etwa DE-BY."}}
+  ]
+}

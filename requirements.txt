@@ -1,0 +1,17 @@
+fastapi>=0.115
+uvicorn[standard]>=0.32
+sqlalchemy>=2.0
+aiosqlite>=0.20
+pydantic>=2.10
+pydantic-settings>=2.6
+python-multipart>=0.0.9
+cryptography>=44  # seal.py: Fernet + HKDF for stored secrets (1.0.0)
+bcrypt>=4.0  # used directly; passlib read bcrypt.__about__, gone in 4.x (hmbi#18)
+httpx>=0.28
+icalendar>=5.0
+python-dateutil>=2.9
+python-dotenv>=1.0
+beautifulsoup4>=4.12
+pypdf>=5.0
+pytesseract>=0.3
+pillow>=10.4

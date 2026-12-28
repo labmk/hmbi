@@ -1,0 +1,6 @@
+hmkit 7.03.0 @ 7dd3699, icons.js 7.51.1 @ 0acc71a
+
+ui/: hm-bar.js, hm-bar.css, netdot.js, netdot.css, icons.js, datetime.js,
+date-picker.js. design/: primitives.css; ../styles/tokens.css.
+Byte-identical copies. Re-copy from hmkit, never edit these assets in place.
+The adjacent TypeScript declarations belong to hmbi.

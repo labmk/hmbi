@@ -1,0 +1,19 @@
+{
+  "schema": "hmbi-source/1",
+  "id": "ics_feed",
+  "name": {"en": "Calendar feed", "ru": "Календарная подписка", "de": "Kalender-Abo"},
+  "description": {"en": "An iCal address to subscribe to: school holidays, a club's fixtures. Read every hour.",
+                  "ru": "Адрес iCal для подписки: школьные каникулы, расписание клуба. Читается каждый час.",
+                  "de": "Eine iCal-Adresse zum Abonnieren: Schulferien, Spielpläne eines Vereins. Stündlich gelesen."},
+  "every": 3600,
+  "window": {"back": 60, "forward": 400},
+  "lands": "direct",
+  "source_type": "SOURCE",
+  "settings": [
+    {"key": "url", "type": "url", "required": true,
+     "label": {"en": "Feed address (https)", "ru": "Адрес подписки (https)", "de": "Abo-Adresse (https)"},
+     "help": {"en": "A webcal:// address works too; it is read as https.",
+              "ru": "Подойдёт и адрес webcal://; он читается как https.",
+              "de": "Eine webcal://-Adresse geht auch; sie wird als https gelesen."}}
+  ]
+}

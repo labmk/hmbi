@@ -1,0 +1,11 @@
+hmkit 7.43.1 @ a8b50c2 (contract 2.29 vendored; hmbi declares 2.29 with `sync` and staged files, spec.md §16, instance-clean (mount.NAME, spec.md §2 rule 8), reads household birth dates, spec.md §4 App state, asks its model through HMC's gateway, spec.md §10, and offers today's count and the next events as `widgets`, §11; spec.md sha256 1345fcf1f6c12f6d67294de8b824fe9f80220edd6f6297c5c66cb49623ed0d33)
+
+Gate tools and contract sources are copied from this commit. Re-copy from hmkit;
+never edit vendored files. CI cannot fetch the private kit using its job token.
+Tools: contract-check, mount-check, deploy-check, locale-check, version-check,
+hmcontract.py, hmtoken.py, mock-hmc. Contract schemas, spec.md and vectors.json
+are included. hmbi/hmstate.py is copied from tools/hmstate.py and hmbi/hmai.py from tools/hmai.py
+at the same pin.
+hmbi declares 2.20 with `menu` (hmbi/api/menu.py). hm-menu.schema.json is vendored
+for hmcontract.app_menu_errors; sdk-cases is not vendored.
+hmbi/hmai.py is newer than the rest: tools/hmai.py of hmkit 7.46.1 @ 8b57a69 (contract 2.31, it waits when HMC is busy).

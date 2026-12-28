@@ -1,0 +1,20 @@
+{
+  "schema": "hmbi-source/1",
+  "id": "schulmanager",
+  "name": {"en": "Schulmanager Online", "de": "Schulmanager Online", "ru": "Schulmanager Online"},
+  "description": {"en": "Parent account: lessons, school dates, exams, homework and letters. Unofficial interface; account verification required.", "de": "Elternkonto: Unterricht, Schultermine, Prüfungen, Hausaufgaben und Elternbriefe. Inoffizielle Schnittstelle; Konto prüfen.", "ru": "Родительский аккаунт: уроки, школьные даты, экзамены, задания и письма. Неофициальный интерфейс; требуется проверка аккаунта."},
+  "every": 900,
+  "window": {"back": 7, "forward": 28},
+  "lands": "direct",
+  "source_type": "SOURCE",
+  "messages": true,
+  "hosts": ["login.schulmanager-online.de"],
+  "settings": [
+    {"key": "email", "type": "secret", "required": true, "label": {"en": "Parent email", "de": "Eltern-E-Mail", "ru": "Почта родителя"}},
+    {"key": "password", "type": "secret", "required": true, "label": {"en": "Password", "de": "Passwort", "ru": "Пароль"}},
+    {"key": "institution_id", "type": "string", "label": {"en": "School ID (optional)", "de": "Schul-ID (optional)", "ru": "ID школы (необязательно)"}, "help": {"en": "Required for a login associated with several schools.", "de": "Bei einem Login für mehrere Schulen erforderlich.", "ru": "Нужен, если логин связан с несколькими школами."}},
+    {"key": "user_id", "type": "string", "label": {"en": "Account ID (optional)", "de": "Konto-ID (optional)", "ru": "ID аккаунта (необязательно)"}, "help": {"en": "Only when the same login identifies several accounts at one school; use the vendor account ID, not the HMbi user ID.", "de": "Nur bei mehreren Konten mit demselben Login an einer Schule; Konto-ID des Anbieters, nicht die HMbi-Benutzer-ID.", "ru": "Если одному логину соответствуют несколько аккаунтов школы; ID провайдера, не пользователя HMbi."}},
+    {"key": "student_id", "type": "string", "label": {"en": "Student ID (optional)", "de": "Schüler-ID (optional)", "ru": "ID ученика (необязательно)"}, "help": {"en": "Empty imports all children linked to this parent account.", "de": "Leer: alle mit diesem Elternkonto verbundenen Kinder importieren.", "ru": "Пусто: импортировать всех детей родительского аккаунта."}},
+    {"key": "timezone", "type": "string", "label": {"en": "Time zone (optional)", "de": "Zeitzone (optional)", "ru": "Часовой пояс (необязательно)"}, "help": {"en": "IANA name for school wall times; empty uses your household zone.", "de": "IANA-Name für Schulzeiten; leer verwendet die Haushaltszeitzone.", "ru": "Имя IANA для школьного времени; пусто: часовой пояс семьи."}}
+  ]
+}

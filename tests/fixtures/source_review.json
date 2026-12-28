@@ -1,0 +1,8 @@
+{
+  "letter": {"id": 880014, "title": "Synthetic schedule notice", "sentDate": "2026-10-26T18:00:00+01:00"},
+  "text": "Synthetic rehearsal on 02.11.2026 at 14:00. Synthetic meeting on 04.11.2026 at 16:00.",
+  "items": [
+    {"title": "Synthetic rehearsal", "dtstart": "2026-11-02T14:00:00+01:00", "timezone": "Europe/Berlin", "all_day": false},
+    {"title": "Synthetic meeting", "dtstart": "2026-11-04T16:00:00+01:00", "timezone": "Europe/Berlin", "all_day": false}
+  ]
+}

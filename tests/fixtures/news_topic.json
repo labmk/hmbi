@@ -1,0 +1,8 @@
+{"schema": "hm-news/1", "topic": "hm://hmnews/topic/9001", "kind": "event",
+ "headline": "Harbour lights festival opens in Testville",
+ "summary": "An invented festival of lanterns opens on the Testville quay. It runs three evenings.",
+ "facts": ["The festival runs three evenings.", "Entry is free."],
+ "where": "Testville", "who": ["Testville Lantern Society"],
+ "published": 1796900000, "language": "en", "machine_written": true,
+ "sources": [{"title": "Lanterns on the quay", "url": "https://example.org/lanterns", "feed": "Example News"},
+             {"title": "Festival programme", "url": "https://example.org/programme", "feed": "Testville Times"}]}

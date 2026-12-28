@@ -1,0 +1,10 @@
+# Without this, `COPY web/ ./` in the frontend stage copied the host's
+# node_modules and dist over what `npm ci` had just installed, so the image was
+# built from this working directory and the lock was decoration (the hmtree
+# lesson, hmkit guardrails.md). Also keeps the venv and git out of the context.
+.git
+.venv
+**/node_modules
+web/dist
+**/__pycache__
+.pytest_cache

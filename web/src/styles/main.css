@@ -1,0 +1,46 @@
+/* Load order is the contract: the house tokens, then the kit's primitives
+   (controls, fields, cards, folds), then the connection light's look - all
+   three vendored byte-identical from hmkit and checked by tools/design-check.
+   Never edit a vendored file here; edit the kit and run `design-check --fix`.
+   What follows is only what the kit does not define. */
+@import "./tokens.css";
+@import "../vendor/primitives.css";
+@import "../vendor/netdot.css";
+
+:root {
+  /* Pale status wells behind a message. Derived from the kit's colours so a
+     theme change carries them. */
+  --success-bg: color-mix(in srgb, var(--success) 12%, transparent);
+  --warning-bg: color-mix(in srgb, var(--warning) 12%, transparent);
+  --danger-bg:  color-mix(in srgb, var(--danger) 12%, transparent);
+  /* White on --danger (#c0281f) is 5.9:1. White on --accent is 3.2:1 and is
+     never used: text on an accent fill is --accent-ink. */
+  --danger-text: #ffffff;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body { min-height: 100vh; }
+a:hover { text-decoration: underline; }
+img { max-width: 100%; height: auto; }
+#app { min-height: 100vh; display: flex; flex-direction: column; }
+
+/* 16px is the floor for every field, whatever a view's own rules say: iOS
+   zooms the page on focus below it (hmkit primitives.css). !important
+   because a scoped rule outranks this one, and the floor is not a default. */
+input, select, textarea { font-size: max(16px, 1em) !important; }
+
+/* A page. */
+.view { width: 100%; max-width: 900px; margin: 0 auto; padding: var(--space-5) 0; }
+.view > h1 { margin: 0 0 var(--space-4); font-size: 24px; }
+
+/* Messages and small shared rows. */
+.muted { color: var(--text-muted); }
+.saved { color: var(--success); }
+.error {
+  margin: 0 0 var(--space-3); padding: var(--space-2) var(--space-3);
+  background: var(--danger-bg); color: var(--danger); border-radius: var(--radius);
+}
+.btn-row, .row-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-2); }
+.col { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+.checkbox-label { display: flex; align-items: center; gap: var(--space-2); min-height: var(--control-h); cursor: pointer; }
+.fold-body > form > .btn-primary, .fold-body > .btn-primary { margin-top: var(--space-1); }
