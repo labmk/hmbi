@@ -2,6 +2,11 @@
 
 One section per release, newest first; majors 2 and earlier are in the `the archive` repo.
 
+## Licence notices (3.24.8)
+
+- The published copy names the authors of third-party parts in their licence notices again.
+- Parallel test workers keep their documents apart, so a test no longer loses its file to another.
+
 ## What others can do (3.24.7)
 
 - `CONTRIBUTING.md` says what anyone can do with the project and how a change gets in.
