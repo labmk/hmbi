@@ -36,7 +36,9 @@ for base in [os.path.dirname(__file__), "/app"]:
 os.environ.setdefault("HMBI_ALLOW_WEAK_KEY", "1")
 # Kept originals (hmbi/documents.py) go to a throwaway directory, never the host's data volume.
 import tempfile  # noqa: E402
-os.environ.setdefault("DOCUMENTS_DIR", tempfile.mkdtemp(prefix="hmbi-docs-"))
+# Set, not a default: a parallel worker inherits the first process's environment, and two sharing a
+# folder delete each other's files.
+os.environ["DOCUMENTS_DIR"] = tempfile.mkdtemp(prefix="hmbi-docs-")
 
 import httpx
 
