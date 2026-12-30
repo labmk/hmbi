@@ -1,32 +1,20 @@
 # Using HMbi
 
-HMBI runs under HMC, the control panel of the household's server. Settings that belong to the
-whole household, and the approval of people and chats, are made there by an administrator.
-Words used below:
+## Add an event
 
-- **Proposal**: an event or task that a model or a source suggests. Nothing enters the calendar
-  until a person accepts it.
-- **Review**: the section where proposals wait.
-- **Document**: any file you give HMBI, such as a letter, a photo or a PDF.
-- **Handle**: a person's name in HMC.
+1. Open **Calendar**. Hold an empty time slot or drag across the time range with a mouse.
+   You can also add an event from **Tools**.
+2. Enter a title and check the start and end times. Set the location and repeat schedule if needed.
+3. Save the event and check its position on the calendar.
 
-## The bar
+Use **Tasks** for to-do items and **Review** for suggestions from documents. The number beside
+**Review** shows how many are waiting. On phones, find search and tools at the bottom of the screen.
 
-HMBI has three sections: **Calendar**, **Tasks** and **Review**; the number beside Review counts what
-waits there. The HMC mark leads back to HMC. **Options** holds what the open section can show
-differently, **Tools** adds an event, a task or a document and opens the reminders, and the search
-finds events and tasks as you type. On a phone the sections, the tools and the search float at the
-bottom, and step aside while you scroll down.
+## Change the calendar view
 
-## The calendar
-
-The home screen, the same calendar as in HMobile. The days are one long strip: swipe or scroll
-sideways as far as you like, and it always comes to rest at the start of a day. **Options** picks how
-many are on screen: **Day**, **3 days**, **Work week** or **Week**, or a whole **Month** or **Year**.
-Pinching makes the days narrower or wider in between, and past a week it opens the month. A phone
-starts with three days, a wider window with the week; a view you chose stays. **Today** shows up
-when today is out of view. On a computer the arrows go one period on, and a wide window lists the
-days on screen beside them.
+Choose **Day**, **3 days**, **Work week**, **Week**, **Month** or **Year** under **Options**.
+Swipe sideways or use the arrows to change dates. Tap **Today** to return to the current date.
+Pinch to resize days or zoom out to the month. HMbi remembers your choice.
 
 - **Days**: all 24 hours, opened at 8:00. An item is as tall as it is long, overlapping items stand
   side by side, all-day items stay above the hours; tap "+n" for the rest.
@@ -49,9 +37,15 @@ Open tasks by when they are due: overdue, today, later, no date. Tick one to fin
 shows the finished ones, where a tick opens it again. Ticking one that repeats moves it to its next
 date ahead; after its last date it is finished.
 
-## Turn paper into events
+## Review events from a letter or timetable
 
-- **Add from a document**, under Tools or on Review: a PDF, a picture, a calendar file (.ics) or text, up to 20 MB.
+1. Choose **Add from a document** under **Tools** or **Review**.
+2. Upload a PDF, image or text file up to 20 MB. Calendar files (`.ics`) import directly.
+3. Open **Review** to edit, accept or reject suggested events. For a timetable, deselect
+   lessons you don’t need and set **Starts** and **Until** before accepting the schedule.
+
+### Other import sources
+
 - **HMC**: its upload point, or the phone's Home Screen scan ("Scan to HMBI").
 - **Telegram**: the household has one bot. Send it text, a link, a photo or a document. It
   answers once with how many proposals it made and which model read them.
@@ -60,10 +54,8 @@ date ahead; after its last date it is finished.
 - **Watched folder**: a file dropped in `incoming/<your folder name>/` is yours; one in the folder's
   root goes to the owner set in HMC.
 
-What the model finds waits on **Review**. Accept, edit or reject each proposal; a calendar file
-imports directly. **Options** there leads to what was decided, to the documents you gave and to what
-connected services changed. A timetable shows as one **schedule card**: untick a row to leave it out, set
-**Starts** and **Until**, and accepting makes one repeating event per lesson. HMC's tile counts
+In **Review**, use **Options** to check past decisions, uploaded documents and changes from
+connected services. Each accepted lesson becomes a recurring event. HMC's tile counts
 what waits on Review.
 
 **Lessons follow school closings.** An event called Unterrichtsschluss, Hitzefrei or "early

@@ -1,38 +1,25 @@
 # HMbi
 
-The family's daily planner. One calendar for the household; school letters, timetables and
-documents are read into proposed events, and reminders reach people in the app or over Telegram.
+**A shared family calendar that turns school letters and timetables into suggested events.**
 
-It is for a household that runs HMC and plans school, sport and appointments for several people.
-HMbi proposes, a person accepts, and an entry edited by a person is never overwritten.
+Keep appointments, tasks and reminders together. Upload a letter or send a photo to the Telegram
+bot, then review the suggestions before adding them to the calendar. A weekly timetable can
+become a series of recurring lessons.
 
-![The HMBI week view: seven days with events and tasks, and the list of the next days beside it.](docs/images/main.png)
+![The HMbi week view: seven days with events and tasks, and the list of the next days beside it.](docs/images/main.png)
 
-## What you get
+## Coordinate family schedules
 
-- **One calendar** for everyone: day, three days, work week, week, month, year; events, tasks and repeats.
-- **Paper to events**: upload or send a letter, a photo of a timetable or a PDF; HMbi proposes the
-  events and you accept them on Review. A weekly timetable becomes one repeating event per lesson.
-- **Many ways in**: the app, HMC's upload and the phone's scan, a Telegram bot, a watched folder.
-- **Connected calendars**: CalDAV, any calendar feed, school holidays, and Schulmanager Online for
-  lessons, exams, homework and letters.
-- **Reminders** by rule ("sport: the evening before"), sent to each person's Telegram chats.
-- **A wall display**: the calendar as a picture for an e-paper tag or a screen at home.
-- **Calendar file** to subscribe from another calendar app.
-- **Works offline** once installed; English, German and Russian.
-- **Your documents stay home**: hosted models read nothing unless the household switches them on.
+- Switch between day, week, month and year views. Use a wall display for a shared schedule.
+- Connect CalDAV calendars, calendar feeds, school holidays and Schulmanager Online.
+- Set reminders for each person and deliver them through approved Telegram chats.
+- Subscribe to the family calendar from another calendar app or keep a copy for offline use.
 
 ## Install
 
-HMBI runs under HMC, a control panel for a small home server that installs, updates and backs up
-apps like this one. Get HMC first: <https://github.com/labmk/HMC>.
-
-1. In HMC open the **App Store**.
-2. Choose **HMbi**.
-3. Press **Install**.
-
-To read documents, choose a model in HMC's **Models** section. Without one, uploads say so, and
-calendar files still import.
+In the [HMC](https://github.com/labmk/HMC) **App Store**, select **HMbi** and press **Install**.
+Choose a model under **Models** to extract events from documents. Calendar files import
+directly without a model. Hosted processing requires administrator approval.
 
 ## Limits
 
@@ -41,7 +28,7 @@ calendar files still import.
   switches them on.
 - A CalDAV account is read-only. Public holidays are not included.
 - School holidays are not available for countries whose school regions are not ISO regions (France).
-- A letter from Schulmanager Online is never confirmed or answered by HMBI.
+- A letter from Schulmanager Online is never confirmed or answered by HMbi.
 - A document is at most 20 MB.
 
 ## Documentation
