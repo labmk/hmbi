@@ -144,67 +144,23 @@ and the carried copy rewrites the lessons when the person's closings change.
   dithers to speckle on e-paper, and thick lines side by side smear.
 - `/info`'s digest hashes the data the picture draws plus the resolved query, not the clock text,
   so a display refreshes only when something shown changed.
-- The calendar page has its own rules in `web/src/calendar.ts`, HMobile's calendar rather than the
-  picture's: a change to the page is compared with the phone, a change to `export.py` is not.
-  `occurrences.ts` reads `/api/occurrences` in pieces of two whole months and keeps them five
-  minutes, so the days a swipe brings in are already filled. A move is a
-  `PATCH /api/hm/items/event/<id>`, drawn at once and put back when refused.
-- `CalendarFeed.vue` draws the days as one native scroller for both directions, so a swipe keeps the
-  browser's own speed and glide. Every position is a day number times `--cw`, the width of a day: a
-  pinch changes that one value and holds the day under the fingers. The width is a whole 64th of a
-  pixel, the browsers' own unit; without it 400 days of rounding put the strip 2 px off in Safari.
-  The strip spans 801 days, is moved back to its middle at rest, and draws only the days near the
-  screen. All-day rows lie over the hours, and their height changes only at rest, so nothing jumps.
-  `CalendarPager.vue` still turns the pages of Month and Year.
-- `App.vue` owns the bar; a view says what its section offers through `useBars` (`bars.ts`). Inside
-  HMobile, whose own bars hold the rest, only options and tools are drawn.
+See [display setup](user.md#wall-display) and [calendar rendering](development.md#calendar-rendering).
 
 ## Mounting
 
-- `HMBI_BASE_PATH` is empty or `/<name>`; the proxy forwards the path unstripped, so the app serves
-  every route under its base, and a malformed value refuses the start.
-- One image serves both: the frontend is built with the placeholder `/__HMBI_BASE__`, and the
-  server replaces it in `index.html`, every built `.js` and `.css`, the manifest and `sw.js`,
-  once per file per process. A test fails if the placeholder reaches a browser.
-- Every root-relative URL in the frontend goes through `BASE` (`web/src/base.ts`).
-- The install names itself by its base (`mount.NAME`, "hmbi" standalone): the contract's `app`,
-  every `hm://` uri, the HMC app key's name, the CSRF header, browser storage keys and cache names
-  (`<name>:`, from the placeholder `__HMBI_NAME__`). One image runs as `/hmbi` and `/hmbi2` at
-  once; CI's live gate checks a second install. Metric and container names stay the product's.
-- `HMBI_DISPLAY_NAME` (set by HMC) is the page title and the manifest's name; unset, "HMbi".
-- No inline script anywhere, the offline page included.
+HMbi serves its web and API routes at the assigned base path. The path names the installed
+instance across HMC grants, document URIs, CSRF, browser storage and cache entries. One image
+can run under several paths. See [mounting and asset checks](development.md#mounting-and-asset-checks).
 
 ## Interfaces
 
 - Contract level in `hmbi/main.py`. Declares `profile: ["birth_date"]`, so HMC adds each household person's birth date to the app state. Declares `settings` (with `place`), `menu`, `admin.backup`,
   `ingest` with `scan` (accepting the news carrier), `resolve`, `search`, `events`, `badge`, `views` (event, task, document,
   occurrence with `custom:hmbi.calendar`), `widgets`, `observability`.
-- `views`: occurrences are expanded on the server in the event's zone, id `<event id>.<unix
-  start>`, a year window at a time, or, with `from` and `to` (`list.range`, 2.26), whatever touches
-  those days, each event read from its own length before the first; writes call the page's own functions, so the two cannot disagree.
-- An event's edit form (`hmbi/viewforms.py`) acts on the whole series, in the event's own zone; a
-  client opens it from an occurrence through its `event` ref and prefills from the event.
-  `repeat` is one of never, daily, weekly, biweekly, monthly, yearly, custom; `rule` holds the RFC
-  5545 rule and is read only with custom. A choice equal to the present one leaves the stored rule
-  alone, `never` drops the skipped and extra dates, and a moved start moves them with it. `repeats`
-  is derived. `skipped` holds the days left out, one `YYYY-MM-DD` a line, each at the series' own
-  time (with a time only where the stored one differs). A task has the same three; done moves a
-  repeating one to its next date (`items.set_completed`). `all_day` changes the flag and keeps the times. An all-day event's `end` is read and
-  written as its last day (inclusive, its date in the event's zone, any time of day); a timed end
-  is an exact instant.
-- `sync` (`hmbi/carried.py`, contract 2.25 §16): occurrence, event, task and document carried;
-  one revision log `sync_log`, a row per item with its owner. Events, tasks and documents are
-  logged by SQLite triggers on the columns their item shows (made at every start, with a first
-  row for older items); occurrences are written when a walk starts, per event whose row moved
-  or when the horizon month moves, for the last 365 days to the horizon (`window` 365). A
-  document's original is a Resource, never optional. `scope` never changes: everything is the
-  owner's.
-- Writes: `Idempotency-Key` on every `api/hm/items` action keeps the answer 30 days
-  (`hmbi/idempotency.py`); PATCH and DELETE take `If-Match` (410 deleted, 412 changed) and
-  answer `ETag`; a create answers `Location`.
-- Staged files (`hmbi/stage.py`, `api/hm/stage/<uuid>`): kept 7 days from the last PUT under
-  `<data>/stages`. New document (`POST api/hm/items/document {file}`) records the document,
-  marks the stage attached and queues the reading as an `ingest_jobs` row (kind `stage`).
+- Calendar screens share server recurrence expansion and the same write logic.
+  [Calendar data and sync](development.md#calendar-data-and-sync) documents the form and API.
+- The carried copy covers occurrences, events, tasks and documents. Revisions and idempotency
+  protect edits and file uploads that retry after reconnecting.
 - `widgets` (`hmbi/api/widgets.py`): `today`, a `stat` of today's occurrences in the household zone,
   and `next-events`, a `list` of the next five within sixty days with role `agenda`; both `personal`.
 - `badge`: every pending proposal and every source message waiting for review, cleared only by

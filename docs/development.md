@@ -51,3 +51,41 @@ locale-check, then the HMC gate live against the vendored `mock-hmc`, standalone
 
 Move `VERSION` on every change (`vendor/hmkit/tools/version-check`), add one line to
 `CHANGELOG.md`. The image tag is the version without dots.
+
+## Calendar rendering
+
+The web calendar uses browser-native scrolling in its day strip and pages in Month and
+Year. A pinch keeps the day under the fingers while changing day width.
+`CalendarFeed.vue` keeps the day width aligned to browser subpixels and only renders
+days near the viewport. It recentres the strip and adjusts the all-day lane while at rest.
+`occurrences.ts` prefetches whole-month ranges, so adjacent days can appear immediately.
+Moving an event updates the display and reverts it if the server refuses the PATCH.
+
+Compare changes in `web/src/calendar.ts` with the HMobile calendar. The wall display draws
+through `export.py` and uses its own layout. `App.vue` and `useBars` provide the web bars,
+deferring to the native host for the bars it already supplies.
+
+## Calendar data and sync
+
+The server expands occurrences in their event's time zone. `from` and `to` include events
+that overlap the requested days, even if they started earlier. Occurrence IDs combine the
+event ID and occurrence start. Editing an occurrence opens the event's series form.
+An unchanged repeat choice keeps the original recurrence rule. Turning repetition off
+drops exceptions, and moving the start moves exceptions with it. An all-day end date
+is inclusive in the event's zone. A timed end is an exact instant.
+
+SQLite triggers log changes to events, tasks and documents. Occurrences update on the
+first page of a sync walk after an event change or a new horizon month. A document original
+is a sync resource, and the owner defines the scope. `Idempotency-Key` keeps an action's
+result for 30 days. PATCH and DELETE use `If-Match` to detect deletion or a stale edit.
+A staged upload lives under `api/hm/stage/<uuid>` until attachment or expiry. The create
+action adds the document and queues extraction.
+
+## Mounting and asset checks
+
+Use an empty `HMBI_BASE_PATH` or `/<name>`; the proxy forwards it without stripping it.
+The frontend builds with `/__HMBI_BASE__`, replaced by the server in the HTML, bundled
+scripts and styles, manifest and service worker. Frontend URLs go through
+`web/src/base.ts`. Preserve the instance-specific `__HMBI_NAME__` replacement used in
+browser storage and cache keys. CI mounts a second copy to catch hard-coded product
+paths and verifies that the placeholder never reaches the browser.
