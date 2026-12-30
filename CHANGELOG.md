@@ -2,6 +2,10 @@
 
 One section per release, newest first; majors 2 and earlier are in the `the archive` repo.
 
+## Documentation (3.24.9)
+
+- Add events and review school timetable suggestions from the calendar guide.
+
 ## Licence notices (3.24.8)
 
 - The published copy names the authors of third-party parts in their licence notices again.
