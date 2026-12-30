@@ -2,6 +2,10 @@
 
 One section per release, newest first; majors 2 and earlier are in the `the archive` repo.
 
+## Documentation (3.25.0)
+
+- Explain calendar data flow and move rendering, sync and mounting details to the developer guide.
+
 ## Documentation (3.24.9)
 
 - Add events and review school timetable suggestions from the calendar guide.
