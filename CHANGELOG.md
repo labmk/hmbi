@@ -2,6 +2,10 @@
 
 One section per release, newest first; majors 2 and earlier are in the `the archive` repo.
 
+## Native forms (3.25.1)
+
+- Show calendar, task and document form fields in the household language.
+
 ## Documentation (3.25.0)
 
 - Explain calendar data flow and move rendering, sync and mounting details to the developer guide.

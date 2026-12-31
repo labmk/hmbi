@@ -76,7 +76,7 @@ async def test_contract_document_validates(raw_client):
     doc = r.json()
     errs = hc.validate(doc)
     assert not errs, errs
-    assert doc["contract"] == "2.29"
+    assert doc["contract"] == "2.36"
     assert doc["app"] == "hmbi"
     assert doc["name"].startswith("HM")
     # `base_path` itself has no trailing "/", so it is the one field

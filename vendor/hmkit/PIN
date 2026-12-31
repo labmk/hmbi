@@ -9,3 +9,6 @@ at the same pin.
 hmbi declares 2.20 with `menu` (hmbi/api/menu.py). hm-menu.schema.json is vendored
 for hmcontract.app_menu_errors; sdk-cases is not vendored.
 hmbi/hmai.py is newer than the rest: tools/hmai.py of hmkit 7.46.1 @ 8b57a69 (contract 2.31, it waits when HMC is busy).
+
+Views spec, hm-views.schema.json and hmcontract.py: hmkit 7.62.3 @
+2b51e47193d5a39573ca63ce3e105c942bba6c4d (contract 2.36 localized action inputs).

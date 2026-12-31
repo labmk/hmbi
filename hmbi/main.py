@@ -216,7 +216,7 @@ async def hm_app_contract():
         # (hmbi/carried.py, hmbi/stage.py, hmbi/api/sync.py), the write headers on every action
         # (hmbi/idempotency.py).
         # Contract 2.26: the calendar's list answers a date range (hmbi/api/calendar.py `_between`).
-        "contract": "2.29",
+        "contract": "2.36",
         "profile": ["birth_date"],
         "app": mount.NAME,
         "name": settings.app_name,
