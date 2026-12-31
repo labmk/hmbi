@@ -39,6 +39,10 @@ words shown at rest per screen and fails the event form past its word budget.
 `web/src/locales/{en,de,ru}.json`; `en.json` is the key list. Display dates use the vendored hmkit
 formatter; locale-check runs in CI.
 
+The native calendar, task and document forms declare localized labels, help and repeat
+choice names. The English text matches the plain field text and submitted repeat values
+stay the same in every language.
+
 ## CI
 
 `.github/workflows/ci.yml`: version-check, typecheck, the suite with deploy-check and

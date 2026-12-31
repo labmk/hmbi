@@ -26,7 +26,7 @@ def gov() -> dict:
 @pytest.mark.asyncio
 async def test_the_document_declares_the_menu_and_it_passes_the_kit(raw_client):
     doc = (await raw_client.get("/.well-known/hm-app.json")).json()
-    assert doc["contract"] == "2.29" and doc["menu"] == "api/menu"
+    assert doc["contract"] == "2.36" and doc["menu"] == "api/menu"
     body = (await raw_client.get("/api/menu", headers=gov())).json()
     assert hc.app_menu_errors(body) == []
     ids = [n["id"] for n in body["children"]]

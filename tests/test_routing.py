@@ -76,7 +76,7 @@ async def _ingest(c, sub="rt-anna", body=ICS, name="school.ics", ctype="text/cal
 
 async def test_document_declares_1_8_routing(raw_client):
     doc = (await raw_client.get("/.well-known/hm-app.json")).json()
-    assert doc["contract"] == "2.29"
+    assert doc["contract"] == "2.36"
     assert doc["profile"] == ["birth_date"]
     assert hc.routing_doc_errors(doc) == []
     assert doc["ingest"]["hints"] == ["schedule"] and doc["entities"] == ["document", "event", "occurrence", "task"]

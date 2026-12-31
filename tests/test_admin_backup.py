@@ -33,7 +33,7 @@ def backups(tmp_path, monkeypatch):
 @pytest.mark.asyncio
 async def test_document_declares_backup_and_storage(raw_client):
     d = (await raw_client.get("/.well-known/hm-app.json")).json()
-    assert d["contract"] == "2.29"
+    assert d["contract"] == "2.36"
     assert d["admin"]["backup"] == "api/admin/hmc/backup"
     assert d["storage"] == {"data": "/data/hmbi/data", "snapshots": "/data/hmbi/data/backups"}
 

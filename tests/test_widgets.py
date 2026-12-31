@@ -41,7 +41,7 @@ def test_nothing_ahead_is_no_card_and_russian_is_russian():
 
 async def test_declared_refuses_a_stranger_and_shows_only_own_events(rt):  # noqa: F811
     doc = (await rt.get("/.well-known/hm-app.json")).json()
-    assert doc["contract"] == "2.29" and doc["widgets"] == "api/hm/widgets"
+    assert doc["contract"] == "2.36" and doc["widgets"] == "api/hm/widgets"
     assert (await rt.get("/api/hm/widgets")).status_code == 401
     await _clear()
     soon = datetime.now(UTC) + timedelta(days=1)

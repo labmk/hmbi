@@ -49,7 +49,7 @@ async def _walk(rt, sub, since=None, limit=2):  # noqa: F811
 
 async def test_declared(rt):  # noqa: F811
     doc = (await rt.get("/.well-known/hm-app.json")).json()
-    assert doc["contract"] == "2.29" and doc["sync"] == carried.declaration()
+    assert doc["contract"] == "2.36" and doc["sync"] == carried.declaration()
     assert doc["sync"]["window"] == {"occurrence": carried.WINDOW_DAYS}
     assert (await rt.get("/api/hm/sync")).status_code == 401
 

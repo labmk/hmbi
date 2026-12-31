@@ -48,9 +48,28 @@ def test_document_passes_hmkit():
 
 async def test_declared_and_served(rt):  # noqa: F811
     app_doc = (await rt.get("/.well-known/hm-app.json")).json()
-    assert app_doc["contract"] == "2.29" and app_doc["views"] == "api/hm/views"
+    assert app_doc["contract"] == "2.36" and app_doc["views"] == "api/hm/views"
     r = await rt.get("/api/hm/views", headers=_auth("rt-anna"))
     assert r.status_code == 200 and hc.views_errors(r.json(), app_doc) == []
+
+    forms = {(entity["kind"], action["id"]): {field["key"]: field for field in action["form"]}
+             for entity in r.json()["entities"] for action in entity.get("actions", []) if "form" in action}
+    assert set(forms) == {("event", "new"), ("event", "edit"), ("task", "new"),
+                          ("task", "edit"), ("document", "new")}
+    for form in forms.values():
+        for field in form.values():
+            assert field["labels"]["en"] == field["label"]
+            assert set(field["labels"]) == {"en", "de", "ru"}
+            if "help" in field:
+                assert field["helps"]["en"] == field["help"]
+                assert set(field["helps"]) == {"en", "de", "ru"}
+
+    event_repeat = forms["event", "new"]["repeat"]
+    assert set(event_repeat["choices_texts"]) == set(event_repeat["choices"])
+    assert event_repeat["choices_texts"]["biweekly"] == {
+        "en": "Every two weeks", "de": "Alle zwei Wochen", "ru": "Каждые две недели",
+    }
+    assert forms["document", "new"]["file"]["labels"] == {"en": "File", "de": "Datei", "ru": "Файл"}
 
 
 async def test_every_route_refuses_a_stranger(rt):  # noqa: F811

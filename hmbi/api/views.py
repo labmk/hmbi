@@ -79,19 +79,41 @@ def _f(key: str, type_: str, en: str, ru: str, role: Optional[str] = None) -> di
     return out
 
 
+def _input(key: str, type_: str, en: str, ru: str, *, help_text: dict | None = None,
+           **options) -> dict:
+    item = {"key": key, "type": type_, "label": en, "labels": _both(en, ru), **options}
+    if help_text:
+        item.update(help=help_text["en"], helps=help_text)
+    return item
+
+
 EDIT = _both("Edit", "Изменить")
 NEW = {"event": _both("New event", "Новое событие"), "task": _both("New task", "Новая задача"),
        "document": _both("New document", "Новый документ")}
 DEFAULT_ACCENT = "#ff543a"
-START = {"key": "start", "type": "datetime", "label": "Starts"}
-END = {"key": "end", "type": "datetime", "label": "Ends"}
-ALL_DAY = {"key": "all_day", "type": "bool", "label": "All day"}
-REPEAT = {"key": "repeat", "type": "enum", "label": "Repeats", "choices": REPEAT_CHOICES}
-RULE = {"key": "rule", "type": "string", "label": "Custom rule",
-        "help": "Calendar rule (RFC 5545), read only when Repeats is Custom."}
-SKIPPED = {"key": "skipped", "type": "string", "label": "Dates to skip",
-           "help": "One day a line, such as 2027-01-31. For something that repeats."}
-DUE = {"key": "due", "type": "datetime", "label": "Due"}
+TITLE = _input("title", "string", "Title", "Название")
+NOTES = _input("description", "string", "Notes", "Заметки")
+START = _input("start", "datetime", "Starts", "Начало")
+END = _input("end", "datetime", "Ends", "Конец")
+ALL_DAY = _input("all_day", "bool", "All day", "Весь день")
+REPEAT = _input("repeat", "enum", "Repeats", "Повторяется", choices=REPEAT_CHOICES, choices_texts={
+    "never": _both("Never", "Никогда"),
+    "daily": _both("Every day", "Каждый день"),
+    "weekly": _both("Every week", "Каждую неделю"),
+    "biweekly": _both("Every two weeks", "Каждые две недели"),
+    "monthly": _both("Every month", "Каждый месяц"),
+    "yearly": _both("Every year", "Каждый год"),
+    "custom": _both("Custom", "Своё правило"),
+})
+RULE = _input("rule", "string", "Custom rule", "Своё правило", help_text=_both(
+    "Calendar rule (RFC 5545), read only when Repeats is Custom.",
+    "Правило календаря (RFC 5545), применяется только при выборе своего правила.",
+))
+SKIPPED = _input("skipped", "string", "Dates to skip", "Пропустить даты", help_text=_both(
+    "One day a line, such as 2027-01-31. For something that repeats.",
+    "По одной дате на строку, например 2027-01-31. Для повторяющихся записей.",
+))
+DUE = _input("due", "datetime", "Due", "Срок")
 DELETE = _both("Delete", "Удалить")
 
 REPEATING = [
@@ -112,11 +134,11 @@ KINDS = {
         *REPEATING,
         _f("description", "text", "Notes", "Заметки"),
     ], ["timeline", "list"], [
-        {"key": "title", "type": "string", "label": "Title"},
+        TITLE,
         START, END, ALL_DAY,
-        {"key": "location", "type": "string", "label": "Place"},
+        _input("location", "string", "Place", "Место"),
         REPEAT, RULE, SKIPPED,
-        {"key": "description", "type": "string", "label": "Notes"},
+        NOTES,
     ]),
     "task": (_both("Tasks", "Задачи"), "checklist", [
         _f("title", "text", "Title", "Название", "title"),
@@ -125,11 +147,11 @@ KINDS = {
         _f("completed", "bool", "Done", "Выполнено"),
         *REPEATING,
     ], ["list", "timeline"], [
-        {"key": "title", "type": "string", "label": "Title"},
+        TITLE,
         DUE,
         REPEAT, RULE, SKIPPED,
-        {"key": "description", "type": "string", "label": "Notes"},
-        {"key": "completed", "type": "bool", "label": "Done"},
+        NOTES,
+        _input("completed", "bool", "Done", "Выполнено"),
     ]),
     # A document is read into proposals and keeps its original (documents.py):
     # nothing to edit, and its delete is HMC's undo.
@@ -153,8 +175,7 @@ def _file_form() -> list:
     """New document (§13 `file` input, §16 staged files, hmbi/api/sync.py): what HMC's upload
     takes, at its cap (routing.ACCEPTS, routing.MAX_BYTES)."""
     from hmbi.api.routing import ACCEPTS, MAX_BYTES
-    return [{"key": "file", "type": "file", "label": "File", "accepts": ACCEPTS,
-             "max_bytes": MAX_BYTES}]
+    return [_input("file", "file", "File", "Файл", accepts=ACCEPTS, max_bytes=MAX_BYTES)]
 
 
 def theme() -> dict:
